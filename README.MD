@@ -1,5 +1,7 @@
 # Frosted Background View
 
+[![Maven Central](https://img.shields.io/maven-central/v/com.alimuzaffar.lib/frostedbackground?label=Maven%20Central)](https://central.sonatype.com/artifact/com.alimuzaffar.lib/frostedbackground)
+
 A frosted glass background that blurs and tints whatever is behind it, for Jetpack Compose and for
 XML layouts. Use it for toolbars, cards or panels on top of pictures and scrolling content.
 
@@ -17,13 +19,15 @@ How the first version worked is described in
 
 ## Setup
 
+Add the one that fits your app:
+
 ```kotlin
 dependencies {
-    // Jetpack Compose
-    implementation("com.alimuzaffar.lib:frostedbackground-compose:1.0.0")
+    // For Jetpack Compose
+    implementation("com.alimuzaffar.lib:frostedbackground-compose:1.0.1")
 
-    // XML layouts
-    implementation("com.alimuzaffar.lib:frostedbackground:1.0.0")
+    // Or for XML layouts
+    implementation("com.alimuzaffar.lib:frostedbackground:1.0.1")
 }
 ```
 
