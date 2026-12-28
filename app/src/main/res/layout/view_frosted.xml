@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:id="@+id/text"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/background" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="200dp"
+                android:text="@string/large_text"
+                android:textColor="@android:color/black" />
+        </LinearLayout>
+    </ScrollView>
+
+    <FrameLayout
+        android:id="@+id/cards"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/baking" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/card_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="32dp"
+                android:paddingTop="88dp"
+                android:paddingBottom="200dp" />
+        </ScrollView>
+    </FrameLayout>
+
+    <com.alimuzaffar.lib.widgets.FrostedBackgroundView
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:paddingHorizontal="16dp">
+
+        <TextView
+            style="@style/WhiteText"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:text="@string/app_name"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/toggle"
+            style="@style/WhiteText"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:gravity="center_vertical"
+            android:text="@string/show_cards" />
+    </com.alimuzaffar.lib.widgets.FrostedBackgroundView>
+
+    <com.alimuzaffar.lib.widgets.FrostedBackgroundView
+        android:id="@+id/controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="16dp"
+        android:padding="8dp"
+        app:frostedCornerRadius="8dp">
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="1">
+
+            <TableRow android:gravity="center_vertical">
+
+                <TextView
+                    style="@style/WhiteText"
+                    android:text="@string/blur" />
+
+                <SeekBar
+                    android:id="@+id/blur"
+                    android:contentDescription="@string/blur"
+                    android:max="25"
+                    android:minHeight="40dp"
+                    android:progress="6" />
+            </TableRow>
+
+            <TableRow android:gravity="center_vertical">
+
+                <TextView
+                    style="@style/WhiteText"
+                    android:text="@string/tint" />
+
+                <SeekBar
+                    android:id="@+id/tint"
+                    android:contentDescription="@string/tint"
+                    android:max="200"
+                    android:minHeight="40dp"
+                    android:progress="120" />
+            </TableRow>
+
+            <TableRow android:gravity="center_vertical">
+
+                <TextView
+                    style="@style/WhiteText"
+                    android:text="@string/corners" />
+
+                <SeekBar
+                    android:id="@+id/corners"
+                    android:contentDescription="@string/corners"
+                    android:max="40"
+                    android:minHeight="40dp"
+                    android:progress="8" />
+            </TableRow>
+        </TableLayout>
+    </com.alimuzaffar.lib.widgets.FrostedBackgroundView>
+</FrameLayout>
