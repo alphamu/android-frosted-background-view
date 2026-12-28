@@ -3,7 +3,7 @@
 A frosted glass background that blurs and tints whatever is behind it, for Jetpack Compose and for
 XML layouts. Use it for toolbars, cards or panels on top of pictures and scrolling content.
 
-<img src="docs/demo.gif" width="260" alt="A frosted toolbar over scrolling content, then frosted cards over a picture while the blur, tint and corners change" />
+<img src="docs/demo.gif" width="260" alt="A frosted toolbar over scrolling content, then frosted cards over a picture while the blur and the tint color change" />
 
 - Set how far it is blurred, the color and strength of the tint, and the corners. All of them can be
   changed or animated at any time.
@@ -55,6 +55,10 @@ Box {
 | `tint` | the color on top of the blur, its alpha is the strength | white at 20% |
 | `shape` | the shape of the background | a rectangle |
 
+The tint can be any color, written in hex as `Color(0x6600AAFF)`. The first two digits are the
+strength, from `00` for no tint to `FF` for only the tint, and the others are red, green and blue.
+For a string, such as from a server, use `Color("#6600AAFF".toColorInt())` from AndroidX Core.
+
 Any number of frosted backgrounds can use one source. The source must be next to them, not around
 them: inside its own source a frosted background only shows its tint. To frost something that is
 frosted itself, put both in a `Box` that is the source of a second state, as the demo app does.
@@ -69,7 +73,7 @@ frosted itself, put both in a `Box` that is the source of a second state, as the
     android:layout_height="wrap_content"
     app:frostedBlurRadius="12dp"
     app:frostedCornerRadius="8dp"
-    app:frostedTint="#66000000">
+    app:frostedTint="#6600AAFF">
 
     <!-- Drawn sharp, on top. -->
 </com.alimuzaffar.lib.widgets.FrostedBackgroundView>
@@ -81,8 +85,9 @@ frosted itself, put both in a `Box` that is the source of a second state, as the
 | `frostedTint` | `tint` | the color on top of the blur, its alpha is the strength | `#33FFFFFF` |
 | `frostedCornerRadius` | `cornerRadius` | | `0dp` |
 
-The properties are in pixels, and work with `ObjectAnimator`. A white tint lightens and a black one
-darkens. Children are not cut off at the corners, set `clipToOutline = true` if they should be.
+In code, set `view.tint = Color.parseColor("#6600AAFF")`, or `0x6600AAFF.toInt()`. The first two digits
+are the strength. A white tint lightens and a black one darkens. The sizes are in pixels,
+and all properties work with `ObjectAnimator`. Children are not cut off at the corners, set `clipToOutline = true` if they should be.
 
 ## How it works
 
@@ -115,6 +120,7 @@ needed. The defaults look like the old demo.
 ## Building
 
 `./gradlew :app:installDebug` installs the demo app, which shows the Compose and the XML version.
+Tap the color next to its Tint slider to pick another one, or to type it as RGB or hex.
 
 `./gradlew test` also saves pictures of the widgets to `build/frames` in `frostedbackground` and
 `frostedbackground-compose`. `./gradlew publishToMavenLocal` publishes to your machine, and

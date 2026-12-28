@@ -122,9 +122,16 @@
                 <SeekBar
                     android:id="@+id/tint"
                     android:contentDescription="@string/tint"
-                    android:max="200"
+                    android:max="100"
                     android:minHeight="40dp"
-                    android:progress="120" />
+                    android:progress="20" />
+
+                <View
+                    android:id="@+id/tint_color"
+                    android:layout_width="40dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/swatch"
+                    android:contentDescription="@string/tint_color" />
             </TableRow>
 
             <TableRow android:gravity="center_vertical">
